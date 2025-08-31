@@ -1,0 +1,35 @@
+# my global config
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # Alterado de 'localhost:9093' para o nome do serviço Docker
+          - 'alertmanager:9093'
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: 'snmp'
+    scrape_interval: 1m
+    static_configs:
+      - targets:
+        # MUITO IMPORTANTE: Coloque aqui o IP da sua máquina virtual
+        - 192.168.15.7
+    metrics_path: /snmp
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        # Alterado de '127.0.0.1:9116' para o nome do serviço Docker
+        replacement: 'snmp_exporter:9116'

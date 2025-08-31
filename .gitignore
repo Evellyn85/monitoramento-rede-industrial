@@ -1,0 +1,8 @@
+# Pastas de dados do Docker (gerenciadas pelo Docker, não pelo Git)
+prometheus-data/
+alertmanager-data/
+grafana-data/
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
